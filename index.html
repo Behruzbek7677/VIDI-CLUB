@@ -3,136 +3,196 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VIDI CLUB</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07120e;color:white;font-family:Arial}
-header{padding:22px;text-align:center;background:#10251b}
-header h1{color:#20e69a;margin:0}
-main{padding:15px;max-width:600px;margin:auto}
-.card{background:#10251b;border:1px solid #1a6545;border-radius:15px;padding:18px;margin:14px 0}
-h2{color:#20e69a}
-button{background:#16c982;color:#06140d;border:0;border-radius:9px;padding:12px;font-weight:bold;cursor:pointer}
-input{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:0}
-nav{position:sticky;bottom:0;background:#10251b;display:flex;justify-content:space-around;padding:12px}
-nav button{padding:10px 12px}
-.page{display:none}
-.page.active{display:block}
-.video{background:#071a12;padding:12px;border-radius:10px;margin:12px 0}
-iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
-.small{color:#9eb8aa;font-size:13px}
+body{
+ margin:0;background:#032b1c;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#01452c;padding:22px;text-align:center;
+ border-bottom:2px solid #16a765;
+}
+header h1{margin:0;color:#42e69a;font-size:30px}
+nav{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:8px;padding:12px;background:#013521;
+}
+nav button,.btn{
+ background:#087b4b;color:white;border:0;
+ padding:12px 16px;border-radius:9px;
+ cursor:pointer;font-weight:bold;
+}
+main{max-width:850px;margin:auto;padding:16px}
+.panel{
+ background:#06452e;padding:18px;
+ border:1px solid #137c50;border-radius:14px;
+ margin-bottom:16px;
+}
+h2{color:#48e6a0;margin-top:0}
+.hidden{display:none}
+input{
+ width:100%;padding:12px;margin:8px 0;
+ border-radius:8px;border:1px solid #248b60;
+ background:#012b1c;color:white;
+}
+.packages{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.package{
+ background:#075b3b;border:1px solid #24b878;
+ border-radius:12px;padding:18px;text-align:center;
+}
+.package button{margin-top:10px}
+.video{
+ background:#075b3b;padding:14px;border-radius:12px;
+ margin-top:12px;
+}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+.small{color:#a9d9c1;font-size:13px}
+.big{font-size:27px;color:#55efa8;font-weight:bold}
+footer{text-align:center;padding:20px;color:#9ac9b1}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🟢 VIDI CLUB</h1>
-<p>Video • Topshiriqlar • Bonuslar</p>
+<h1>🌿 VIDI CLUB</h1>
+<p>Watch • Enjoy • Demo Rewards</p>
 </header>
 
-<main>
-<section id="home" class="page active">
-<div class="card">
-<h2>👋 Xush kelibsiz!</h2>
-<p>VIDI CLUB demo platformasi</p>
-<h2 id="balance">0.00 demo bonus</h2>
-</div>
-<div class="card">
-<h2>🎬 YouTube videolar</h2>
-<p>Videolarni tomosha qiling.</p>
-<div id="videos"></div>
-</div>
-</section>
-
-<section id="wallet" class="page">
-<div class="card">
-<h2>👛 Balans</h2>
-<h1 id="walletBalance">0.00</h1>
-<p class="small">Bu faqat demo bonus. Haqiqiy pul emas.</p>
-</div>
-</section>
-
-<section id="refer" class="page">
-<div class="card">
-<h2>👥 Referal</h2>
-<p>Do‘stlaringizga VIDI CLUB havolasini ulashing.</p>
-<p id="refLink">Telegram bot: @vidi_club_robot</p>
-<button onclick="copyRef()">Nusxa olish</button>
-</div>
-</section>
-
-<section id="profile" class="page">
-<div class="card">
-<h2>👤 Profil</h2>
-<p>VIDI CLUB foydalanuvchisi</p>
-<p>Holat: Demo</p>
-</div>
-</section>
-
-<section id="admin" class="page">
-<div class="card">
-<h2>🔐 Demo admin</h2>
-<p class="small">Faqat namoyish uchun. Bu haqiqiy himoyalangan admin paneli emas.</p>
-<input id="videoName" placeholder="Video nomi">
-<input id="videoUrl" placeholder="YouTube video havolasi">
-<button onclick="addVideo()">Video qo‘shish</button>
-</div>
-</section>
-</main>
-
 <nav>
-<button onclick="openPage('home')">🏠</button>
-<button onclick="openPage('wallet')">👛</button>
-<button onclick="openPage('refer')">👥</button>
-<button onclick="openPage('profile')">👤</button>
-<button onclick="openPage('admin')">⚙️</button>
+<button onclick="show('home')">Bosh sahifa</button>
+<button onclick="show('videos')">Videolar</button>
+<button onclick="show('top')">TOP</button>
+<button onclick="show('profile')">Profil</button>
+<button onclick="show('ref')">Referal</button>
+<button onclick="show('admin')">Admin</button>
 </nav>
 
-<script>
-let bonus=0;
+<main>
 
-function openPage(id){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-}
+<section id="home" class="panel">
+<h2>VIDI CLUB ga xush kelibsiz!</h2>
+<p>MrBeast videolarini tomosha qiling.</p>
+<p>Demo balans:</p>
+<div class="big" id="balance">$0.0000</div>
+<p class="small">Bu sinov balansi. Haqiqiy pul emas.</p>
+<button class="btn" onclick="show('videos')">Videolarni ko‘rish</button>
+</section>
+
+<section id="videos" class="panel hidden">
+<h2>🎬 MrBeast videolari</h2>
+<p class="small">YouTube kanalidagi videolar oynasi.</p>
+<div class="video">
+<iframe src="https://www.youtube.com/embed/videoseries?list=UUX6OQ3DkcsbYNE6H8uQQuVA"
+allowfullscreen></iframe>
+</div>
+<h3>Demo vaqt hisoblagichi</h3>
+<div class="big" id="timer">00:00</div>
+<p>2 daqiqaga $1 demo hisob.</p>
+<button class="btn" id="start" onclick="startTimer()">Boshlash</button>
+<button class="btn" onclick="stopTimer()">To‘xtatish</button>
+<p class="small">Taymer video ko‘rilganini YouTube orqali tasdiqlamaydi.</p>
+</section>
+
+<section id="top" class="panel hidden">
+<h2>💎 TOP paketlar</h2>
+<p class="small">Faqat demo tanlov. To‘lov amalga oshirilmaydi.</p>
+<div class="packages">
+<div class="package"><h3>TOP 10</h3><b>$10</b><br><button onclick="choose(10)">Tanlash</button></div>
+<div class="package"><h3>TOP 20</h3><b>$20</b><br><button onclick="choose(20)">Tanlash</button></div>
+<div class="package"><h3>TOP 50</h3><b>$50</b><br><button onclick="choose(50)">Tanlash</button></div>
+<div class="package"><h3>TOP 100</h3><b>$100</b><br><button onclick="choose(100)">Tanlash</button></div>
+</div>
+<p id="packageResult"></p>
+</section>
+
+<section id="profile" class="panel hidden">
+<h2>👤 Profil</h2>
+<p>Foydalanuvchi: Mehmon</p>
+<p>Demo balans:</p>
+<div class="big" id="balance2">$0.0000</div>
+<p class="small">Ma'lumotlar ushbu qurilmada saqlanadi.</p>
+</section>
+
+<section id="ref" class="panel hidden">
+<h2>🔗 Referal tizimi</h2>
+<p>Do‘stlaringizga VIDI CLUB havolasini yuboring.</p>
+<input id="refLink" readonly>
+<button class="btn" onclick="copyRef()">Havolani nusxalash</button>
+<p class="small">Referal mukofoti hozircha demo rejimida.</p>
+</section>
+
+<section id="admin" class="panel hidden">
+<h2>⚙️ Demo admin</h2>
+<p class="small">Bu haqiqiy himoyalangan admin paneli emas.</p>
+<label>Demo balansga qiymat qo‘shish:</label>
+<input id="addAmount" type="number" placeholder="Masalan: 1">
+<button class="btn" onclick="addBalance()">Qo‘shish</button>
+<p id="adminMsg"></p>
+</section>
+
+<section class="panel">
+<h2>Wallet</h2>
+<p class="small">Haqiqiy to‘lovlar o‘chirilgan. Bu versiyada wallet orqali pul qabul qilinmaydi.</p>
+</section>
+
+</main>
+
+<footer>VIDI CLUB © 2026 | Demo platforma</footer>
+
+<script>
+let balance=Number(localStorage.getItem("vidiBalance")||0);
+let seconds=0;
+let interval=null;
 
 function updateBalance(){
-document.getElementById('balance').innerText=bonus.toFixed(2)+' demo bonus';
-document.getElementById('walletBalance').innerText=bonus.toFixed(2);
+ document.getElementById("balance").textContent="$"+balance.toFixed(4);
+ document.getElementById("balance2").textContent="$"+balance.toFixed(4);
+ localStorage.setItem("vidiBalance",balance);
 }
-
-function videoId(url){
-try{
-let u=new URL(url);
-if(u.hostname.includes('youtu.be'))return u.pathname.slice(1);
-return u.searchParams.get('v');
-}catch(e){return null}
+function show(id){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
 }
-
-function addVideo(){
-let name=document.getElementById('videoName').value;
-let url=document.getElementById('videoUrl').value;
-let id=videoId(url);
-if(!name||!id){alert('Video nomi va to‘g‘ri YouTube havolasini kiriting');return}
-let box=document.createElement('div');
-box.className='video';
-let title=document.createElement('h3');
-title.textContent=name;
-let frame=document.createElement('iframe');
-frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);
-frame.allow='accelerometer; autoplay; encrypted-media; picture-in-picture';
-frame.allowFullscreen=true;
-box.append(title,frame);
-document.getElementById('videos').append(box);
-document.getElementById('videoName').value='';
-document.getElementById('videoUrl').value='';
+function startTimer(){
+ if(interval)return;
+ interval=setInterval(()=>{
+  seconds++;
+  document.getElementById("timer").textContent=
+  String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+  String(seconds%60).padStart(2,"0");
+  if(seconds%120===0){
+   balance+=1;
+   updateBalance();
+  }
+ },1000);
 }
-
+function stopTimer(){
+ clearInterval(interval);
+ interval=null;
+}
+function choose(amount){
+ document.getElementById("packageResult").textContent=
+ "TOP $"+amount+" demo paketi tanlandi. Haqiqiy to‘lov yo‘q.";
+}
+function addBalance(){
+ let n=Number(document.getElementById("addAmount").value);
+ if(n>0){
+  balance+=n;updateBalance();
+  document.getElementById("adminMsg").textContent="Demo balans yangilandi.";
+ }
+}
 function copyRef(){
-navigator.clipboard.writeText('https://t.me/vidi_club_robot')
-.then(()=>alert('Havola nusxalandi!'))
-.catch(()=>alert('Havola: https://t.me/vidi_club_robot'));
+ let field=document.getElementById("refLink");
+ field.select();
+ document.execCommand("copy");
+ alert("Havola nusxalandi");
 }
+document.getElementById("refLink").value=location.href;
 updateBalance();
 </script>
 </body>
