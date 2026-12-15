@@ -46,6 +46,7 @@ footer{text-align:center;padding:25px;color:#9bbba9}
 </nav>
 
 <main>
+
 <div id="home" class="page active">
 <div class="card">
 <h2>VIDI CLUB ga xush kelibsiz!</h2>
@@ -73,7 +74,7 @@ footer{text-align:center;padding:25px;color:#9bbba9}
 
 <div id="top" class="page">
 <div class="card">
-<h2>💎 TOP sotib olish</h2>
+<h2>💎 TOP Shop</h2>
 <p class="muted">Demo paketlar. Haqiqiy to‘lov yo‘q.</p>
 <div class="grid">
 <div class="package"><h3>TOP 10</h3><div class="price">$10</div><button onclick="selectTop(10)">Tanlash</button></div>
@@ -105,8 +106,12 @@ footer{text-align:center;padding:25px;color:#9bbba9}
 
 <div id="wallet" class="page">
 <div class="card">
-<h2>Wallet</h2>
-<p class="muted">Wallet manzili faqat demo ko‘rinishda. To‘lov qabul qilinmaydi.</p>
+<h2>💳 VIDI CLUB Wallet</h2>
+<p class="muted">Demo hamyon manzili</p>
+<input id="walletAddress" value="DEMO-WALLET-ADDRESS" readonly>
+<button onclick="copyWallet()">📋 Nusxalash</button>
+<p id="walletResult" class="muted"></p>
+<p class="muted">⚠️ Bu demo versiya. Haqiqiy pul qabul qilinmaydi.</p>
 </div>
 </div>
 
@@ -118,6 +123,7 @@ footer{text-align:center;padding:25px;color:#9bbba9}
 <p id="adminResult"></p>
 </div>
 </div>
+
 </main>
 
 <footer>VIDI CLUB © 2026</footer>
@@ -131,11 +137,13 @@ function openPage(id){
  document.getElementById(id).classList.add("active");
  window.scrollTo(0,0);
 }
+
 function updateBalance(){
  document.getElementById("balance").textContent="$"+balance.toFixed(4);
  document.getElementById("balance2").textContent="$"+balance.toFixed(4);
  localStorage.setItem("vidi_demo",balance);
 }
+
 function startTimer(){
  if(clock)return;
  clock=setInterval(()=>{
@@ -145,25 +153,44 @@ function startTimer(){
   String(seconds%60).padStart(2,"0");
  },1000);
 }
-function stopTimer(){clearInterval(clock);clock=null;}
+
+function stopTimer(){
+ clearInterval(clock);
+ clock=null;
+}
+
 function selectTop(n){
  document.getElementById("topResult").textContent=
  "TOP $"+n+" demo paketi tanlandi. Haqiqiy xarid mavjud emas.";
 }
+
 function addDemo(){
  let n=Number(document.getElementById("amount").value);
  if(n>0){
- balance+=n;updateBalance();
- document.getElementById("adminResult").textContent="Demo balans yangilandi.";
+  balance+=n;
+  updateBalance();
+  document.getElementById("adminResult").textContent="Demo balans yangilandi.";
  }
 }
+
 function copyReferral(){
  let el=document.getElementById("refLink");
- el.select();document.execCommand("copy");
+ el.select();
+ document.execCommand("copy");
  alert("Havola nusxalandi");
 }
+
+function copyWallet(){
+ let el=document.getElementById("walletAddress");
+ el.select();
+ el.setSelectionRange(0,99999);
+ document.execCommand("copy");
+ document.getElementById("walletResult").textContent="Demo manzil nusxalandi!";
+}
+
 document.getElementById("refLink").value=location.href;
 updateBalance();
 </script>
 </body>
-</html>
+ </html>
+ 
