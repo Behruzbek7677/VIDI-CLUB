@@ -1,1 +1,79 @@
 
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIDI CLUB</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#07110f;color:white;
+ font-family:Arial;padding:20px
+}
+header{display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:25px}
+.logo{color:#00e6a0;font-size:25px;font-weight:bold}
+.online{color:#00e6a0}
+.balance{
+ background:#10221d;border:1px solid #164d3b;
+ border-radius:18px;padding:25px;margin-bottom:20px
+}
+.small{color:#9ab9ac}
+.amount{font-size:34px;color:#00e6a0;
+ font-weight:bold;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{
+ background:#10221d;border:1px solid #164d3b;
+ border-radius:15px;padding:23px 10px;
+ text-align:center;font-size:16px;cursor:pointer
+}
+.item span{display:block;font-size:27px;margin-bottom:10px}
+.item:active{background:#174b39}
+h3{color:#00e6a0}
+footer{text-align:center;color:#668879;margin-top:35px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">▶ VIDI CLUB</div>
+ <div class="online">● ONLINE</div>
+</header>
+
+<div class="balance">
+ <div class="small">SIZNING BALANSINGIZ</div>
+ <div class="amount">0.00 USDT</div>
+ <div class="small">VIDI CLUB hisobingiz</div>
+</div>
+
+<h3>ASOSIY MENYU</h3>
+<div class="grid">
+ <div class="item" onclick="alert('To‘lov bo‘limi')">
+  <span>💳</span>Pul tashlash
+ </div>
+ <div class="item" onclick="alert('Pul yechish bo‘limi')">
+  <span>💸</span>Pul yechish
+ </div>
+ <div class="item" onclick="alert('Referal bo‘limi')">
+  <span>👥</span>Referal
+ </div>
+ <div class="item" onclick="alert('Tranzaksiyalar tarixi')">
+  <span>📊</span>Tarix
+ </div>
+</div>
+
+<footer>
+ VIDICLUB © 2026<br>
+ YOUR DIGITAL CLUB
+</footer>
+
+<script>
+if(window.Telegram && Telegram.WebApp){
+ Telegram.WebApp.ready();
+ Telegram.WebApp.expand();
+}
+</script>
+</body>
+  </html>
+  
