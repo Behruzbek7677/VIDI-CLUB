@@ -5,75 +5,90 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VIDI CLUB</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#07110f;color:white;
- font-family:Arial;padding:20px
+body {
+  background:#07140f;
+  color:white;
+  font-family:Arial;
+  text-align:center;
+  padding:25px 12px;
 }
-header{display:flex;justify-content:space-between;
- align-items:center;margin-bottom:25px}
-.logo{color:#00e6a0;font-size:25px;font-weight:bold}
-.online{color:#00e6a0}
-.balance{
- background:#10221d;border:1px solid #164d3b;
- border-radius:18px;padding:25px;margin-bottom:20px
+.box {
+  background:#10251b;
+  border:1px solid #19d889;
+  border-radius:15px;
+  padding:20px;
+  margin:18px auto;
+  max-width:420px;
 }
-.small{color:#9ab9ac}
-.amount{font-size:34px;color:#00e6a0;
- font-weight:bold;margin-top:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{
- background:#10221d;border:1px solid #164d3b;
- border-radius:15px;padding:23px 10px;
- text-align:center;font-size:16px;cursor:pointer
+.address {
+  background:#07140f;
+  padding:14px;
+  border-radius:8px;
+  overflow-wrap:anywhere;
+  color:#19e99a;
 }
-.item span{display:block;font-size:27px;margin-bottom:10px}
-.item:active{background:#174b39}
-h3{color:#00e6a0}
-footer{text-align:center;color:#668879;margin-top:35px}
+.amounts {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+button {
+  background:#13c982;
+  border:0;
+  padding:13px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.amounts button {
+  color:#07140f;
+}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">▶ VIDI CLUB</div>
- <div class="online">● ONLINE</div>
-</header>
 
-<div class="balance">
- <div class="small">SIZNING BALANSINGIZ</div>
- <div class="amount">0.00 USDT</div>
- <div class="small">VIDI CLUB hisobingiz</div>
+<h1>🟢 VIDI CLUB</h1>
+
+<div class="box">
+<h2>💳 Mening Walletim</h2>
+<p>USDT TRC20</p>
+<div class="address" id="wallet">
+TNUC2kyFbfm4dHFXhtUwxNzEaqv3dnSZUX
+</div>
+<br>
+<button onclick="copyWallet()">📋 Nusxa olish</button>
 </div>
 
-<h3>ASOSIY MENYU</h3>
-<div class="grid">
- <div class="item" onclick="alert('To‘lov bo‘limi')">
-  <span>💳</span>Pul tashlash
- </div>
- <div class="item" onclick="alert('Pul yechish bo‘limi')">
-  <span>💸</span>Pul yechish
- </div>
- <div class="item" onclick="alert('Referal bo‘limi')">
-  <span>👥</span>Referal
- </div>
- <div class="item" onclick="alert('Tranzaksiyalar tarixi')">
-  <span>📊</span>Tarix
- </div>
+<div class="box">
+<h2>💰 Summani tanlang</h2>
+<div class="amounts">
+<button onclick="selectAmount(10)">Top 10$</button>
+<button onclick="selectAmount(20)">Top 20$</button>
+<button onclick="selectAmount(30)">Top 30$</button>
+<button onclick="selectAmount(40)">Top 40$</button>
+<button onclick="selectAmount(50)">Top 50$</button>
+<button onclick="selectAmount(60)">Top 60$</button>
+<button onclick="selectAmount(70)">Top 70$</button>
+<button onclick="selectAmount(80)">Top 80$</button>
+<button onclick="selectAmount(90)">Top 90$</button>
+<button onclick="selectAmount(100)">Top 100$</button>
 </div>
-
-<footer>
- VIDICLUB © 2026<br>
- YOUR DIGITAL CLUB
-</footer>
+<p id="selected">Hozircha summa tanlanmagan</p>
+</div>
 
 <script>
-if(window.Telegram && Telegram.WebApp){
- Telegram.WebApp.ready();
- Telegram.WebApp.expand();
+function copyWallet() {
+  navigator.clipboard.writeText(
+    document.getElementById("wallet").innerText
+  ).then(() => alert("Nusxa olindi!"));
+}
+
+function selectAmount(amount) {
+  document.getElementById("selected").innerText =
+    "Tanlangan summa: $" + amount;
 }
 </script>
+
 </body>
-  </html>
-  
+</html>
